@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Info } from 'lucide-react';
 import { SAMPLE_INTERNSHIPS } from './data/sampleInternships';
-import { loadInternships, saveInternships } from './utils/storage';
+import { createInternshipId, loadInternships, saveInternships } from './utils/storage';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import StatsCards from './components/StatsCards';
@@ -9,14 +9,6 @@ import FilterBar from './components/FilterBar';
 import InternshipTable from './components/InternshipTable';
 import InternshipForm from './components/InternshipForm';
 import './App.css';
-
-function createId() {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return crypto.randomUUID();
-  }
-
-  return `internship-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-}
 
 function App() {
   const [internships, setInternships] = useState(() => {
@@ -200,7 +192,7 @@ function App() {
       setToast('Internship updated');
     } else {
       setInternships((previous) => [
-        { id: createId(), ...data, isSample: false },
+        { id: createInternshipId(), ...data, isSample: false },
         ...previous,
       ]);
       setToast('Internship added');
@@ -227,7 +219,7 @@ function App() {
   function handleStatusChange(id, status) {
     setInternships((previous) =>
       previous.map((internship) =>
-        internship.id === id ? { ...internship, status } : internship
+        internship.id === id ? { ...internship, status, isSample: false } : internship
       )
     );
   }

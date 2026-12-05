@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Save, X } from 'lucide-react';
 import { STATUS_OPTIONS, WORK_MODES } from '../utils/constants';
 
@@ -41,6 +41,7 @@ function getInitialForm(internship) {
 function InternshipForm({ internship, onSave, onCancel }) {
   const [form, setForm] = useState(() => getInitialForm(internship));
   const [error, setError] = useState('');
+  const submittedRef = useRef(false);
 
   const isEditing = Boolean(internship);
 
@@ -60,6 +61,12 @@ function InternshipForm({ internship, onSave, onCancel }) {
       setError('Company name and job role are required.');
       return;
     }
+
+    if (submittedRef.current) {
+      return;
+    }
+
+    submittedRef.current = true;
 
     onSave({
       company,
@@ -124,6 +131,7 @@ function InternshipForm({ internship, onSave, onCancel }) {
                 value={form.company}
                 onChange={handleChange}
                 placeholder="e.g. Nimbus Labs"
+                required
                 autoFocus
               />
             </div>
@@ -140,6 +148,7 @@ function InternshipForm({ internship, onSave, onCancel }) {
                 value={form.role}
                 onChange={handleChange}
                 placeholder="e.g. Frontend Developer Intern"
+                required
               />
             </div>
 
